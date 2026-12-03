@@ -221,7 +221,7 @@ Available flags:
 ```
 
 For example, `--include-code` adds escaped, line-numbered Go, C#, JavaScript,
-TypeScript, JSON, and `.csproj` files. With `--review`, these source files use
+TypeScript, Python, JSON, and `.csproj` files. With `--review`, these source files use
 the same selection, annotation, thread, lifecycle, and agent handoff workflows
 as Markdown.
 

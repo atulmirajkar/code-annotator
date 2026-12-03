@@ -22,8 +22,8 @@ const (
 	KindCode     Kind = "code"
 )
 
-var defaultCodeExtensions = []string{".md", ".go", ".cs", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", ".csproj", ".html", ".css", ".scss"}
-var defaultExcludedDirectories = []string{"node_modules", "vendor", "bin", "obj"}
+var defaultCodeExtensions = []string{".md", ".go", ".cs", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", ".csproj", ".html", ".css", ".scss", ".py", ".pyi"}
+var defaultExcludedDirectories = []string{"node_modules", "vendor", "bin", "obj", "__pycache__", "venv"}
 
 // DefaultCodeExtensions returns a copy of the initial opt-in source catalog.
 func DefaultCodeExtensions() []string { return append([]string(nil), defaultCodeExtensions...) }
@@ -221,6 +221,7 @@ func languageForExtension(extension string) string {
 		".md": "markdown", ".go": "go", ".cs": "csharp", ".js": "javascript",
 		".jsx": "javascript", ".mjs": "javascript", ".cjs": "javascript",
 		".ts": "typescript", ".tsx": "typescript", ".json": "json", ".csproj": "msbuild", ".html": "html", ".css": "css", ".scss": "scss",
+		".py": "python", ".pyi": "python",
 	}
 	if language := languages[extension]; language != "" {
 		return language

@@ -19,7 +19,7 @@ the grammars approved for the default catalog. `scripts/build-dist.sh` owns the
 authoritative build-tag set:
 
 ```text
-go c_sharp javascript typescript tsx json html css scss xml markdown
+go c_sharp javascript typescript tsx json html css scss python xml markdown
 ```
 
 Ordinary Go builds without grammar tags remain functional but may link the
@@ -27,17 +27,17 @@ dependency's complete registry. Use the approved subset when measuring or
 building a production-shaped binary:
 
 ```sh
-CGO_ENABLED=0 go build -tags 'grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_xml grammar_subset_markdown' \
+CGO_ENABLED=0 go build -tags 'grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_python grammar_subset_xml grammar_subset_markdown' \
   -o bin/code-annotator ./cmd/code-annotator
 ```
 
 Run the grammar conformance tests and benchmarks with the same subset:
 
 ```sh
-go test -tags 'grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_xml grammar_subset_markdown' \
+go test -tags 'grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_python grammar_subset_xml grammar_subset_markdown' \
   ./internal/highlight
 
-go test -tags 'grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_xml grammar_subset_markdown' \
+go test -tags 'grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_python grammar_subset_xml grammar_subset_markdown' \
   -run '^$' -bench '^BenchmarkHighlight' -benchmem ./internal/highlight
 ```
 
@@ -207,8 +207,8 @@ Start without opening a browser:
 ./bin/code-annotator --no-open ./docs
 ```
 
-Include the default Go, C#, JavaScript, TypeScript, JSON, and `.csproj` source
-files as escaped, line-numbered documents:
+Include the default Go, C#, JavaScript, TypeScript, Python, JSON, and `.csproj`
+source files as escaped, line-numbered documents:
 
 ```sh
 ./bin/code-annotator --include-code ./repository
@@ -232,7 +232,7 @@ Replace that source extension set or add directory exclusions:
 ```
 
 `--code-extensions` implies `--include-code`. Source discovery excludes
-`node_modules`, `vendor`, `bin`, and `obj` by default.
+`node_modules`, `vendor`, `bin`, `obj`, `__pycache__`, and `venv` by default.
 
 With `--diff-base` configured, a cataloged source file offers **File** and
 **Changes** links in its toolbar. Changes renders the base and current text

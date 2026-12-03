@@ -5,7 +5,7 @@ set -eu
 script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 project_dir=$(CDPATH='' cd -- "$script_dir/.." && pwd)
 staging_dir=$(mktemp -d "${TMPDIR:-/tmp}/code-annotator-dist.XXXXXX")
-grammar_tags="grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_xml grammar_subset_markdown"
+grammar_tags="grammar_subset grammar_subset_go grammar_subset_c_sharp grammar_subset_javascript grammar_subset_typescript grammar_subset_tsx grammar_subset_json grammar_subset_html grammar_subset_css grammar_subset_scss grammar_subset_python grammar_subset_xml grammar_subset_markdown"
 
 cleanup() {
   rm -rf -- "$staging_dir"

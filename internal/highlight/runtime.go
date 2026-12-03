@@ -57,6 +57,7 @@ var grammarByExtension = map[string]string{
 	".js": "javascript", ".jsx": "javascript", ".mjs": "javascript", ".cjs": "javascript",
 	".ts": "typescript", ".tsx": "tsx", ".json": "json", ".csproj": "xml",
 	".html": "html", ".css": "css", ".scss": "scss",
+	".py": "python", ".pyi": "python",
 }
 
 func SupportedExtensions() []string {
@@ -80,7 +81,7 @@ func GrammarForExtension(extension string) (string, bool) {
 // highlighting is added in a later milestone.
 func IsCoreExtension(extension string) bool {
 	switch strings.ToLower(strings.TrimSpace(extension)) {
-	case ".go", ".cs", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", ".csproj", ".html", ".css", ".scss":
+	case ".go", ".cs", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", ".csproj", ".html", ".css", ".scss", ".py", ".pyi":
 		return true
 	default:
 		return false

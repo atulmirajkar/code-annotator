@@ -9,7 +9,7 @@ import (
 
 func TestSupportedExtensions(t *testing.T) {
 	t.Parallel()
-	want := []string{".cjs", ".cs", ".csproj", ".css", ".go", ".html", ".js", ".json", ".jsx", ".md", ".mjs", ".scss", ".ts", ".tsx"}
+	want := []string{".cjs", ".cs", ".csproj", ".css", ".go", ".html", ".js", ".json", ".jsx", ".md", ".mjs", ".py", ".pyi", ".scss", ".ts", ".tsx"}
 	if got := SupportedExtensions(); !reflect.DeepEqual(got, want) {
 		t.Fatalf("SupportedExtensions() = %v, want %v", got, want)
 	}
@@ -21,6 +21,7 @@ func TestGrammarForExtension(t *testing.T) {
 		".go": "go", " .CS ": "c_sharp", ".js": "javascript", ".jsx": "javascript",
 		".mjs": "javascript", ".cjs": "javascript", ".ts": "typescript", ".tsx": "tsx",
 		".json": "json", ".csproj": "xml", ".html": "html", ".css": "css",
+		".py": "python", ".pyi": "python",
 		".scss": "scss", ".md": "markdown",
 	}
 	for extension, want := range tests {
@@ -29,19 +30,19 @@ func TestGrammarForExtension(t *testing.T) {
 			t.Errorf("GrammarForExtension(%q) = %q, %t; want %q, true", extension, got, ok, want)
 		}
 	}
-	if _, ok := GrammarForExtension(".py"); ok {
-		t.Fatal("GrammarForExtension(.py) unexpectedly succeeded")
+	if _, ok := GrammarForExtension(".txt"); ok {
+		t.Fatal("GrammarForExtension(.txt) unexpectedly succeeded")
 	}
 }
 
 func TestIsCoreExtension(t *testing.T) {
 	t.Parallel()
-	for _, extension := range []string{".go", ".cs", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", ".csproj", ".html", ".css", ".scss"} {
+	for _, extension := range []string{".go", ".cs", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", ".csproj", ".html", ".css", ".scss", ".py", ".pyi"} {
 		if !IsCoreExtension(extension) {
 			t.Errorf("IsCoreExtension(%q) = false", extension)
 		}
 	}
-	for _, extension := range []string{".xml", ".md", ".py"} {
+	for _, extension := range []string{".xml", ".md", ".txt"} {
 		if IsCoreExtension(extension) {
 			t.Errorf("IsCoreExtension(%q) = true", extension)
 		}
@@ -54,8 +55,8 @@ func TestIsChangesExtensionIncludesMarkdown(t *testing.T) {
 			t.Errorf("IsChangesExtension(%q) = false", extension)
 		}
 	}
-	if IsChangesExtension(".py") {
-		t.Fatal("IsChangesExtension(.py) = true")
+	if IsChangesExtension(".txt") {
+		t.Fatal("IsChangesExtension(.txt) = true")
 	}
 }
 
@@ -78,6 +79,8 @@ func TestRuntimeHighlightsDefaultGrammarSet(t *testing.T) {
 		{".html", "html", "<main class=\"app\">Hello</main>\n"},
 		{".css", "css", ".app { color: red; }\n"},
 		{".scss", "scss", "$color: red;\n.app { color: $color; }\n"},
+		{".py", "python", "def answer():\n    return 42\n"},
+		{".pyi", "python", "def answer() -> int: ...\n"},
 		{".md", "markdown", "# Heading\n\nParagraph.\n"},
 	}
 	runtime := NewRuntime()
@@ -142,7 +145,7 @@ func TestRuntimeRejectsUnsupportedInput(t *testing.T) {
 		ctx             context.Context
 		want            error
 	}{
-		{"extension", ".py", []byte("pass"), context.Background(), ErrUnsupportedExtension},
+		{"extension", ".txt", []byte("pass"), context.Background(), ErrUnsupportedExtension},
 		{"invalid UTF-8", ".go", []byte{0xff}, context.Background(), ErrUnsupportedSource},
 		{"NUL", ".go", []byte{'a', 0, 'b'}, context.Background(), ErrUnsupportedSource},
 		{"too large", ".go", make([]byte, MaxHighlightBytes+1), context.Background(), ErrSourceTooLarge},
