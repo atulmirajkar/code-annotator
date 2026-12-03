@@ -105,14 +105,18 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, openURL u
 		return fmt.Errorf("create Markdown viewer: %w", err)
 	}
 	httpServer := viewer.HTTPServer(listener.Addr().String())
-	fmt.Fprintf(stdout, "Serving %s at %s\n", root.Path(), viewerURL)
 	if annotations != nil {
-		fmt.Fprintf(stdout, "Review mode enabled; annotations: %s\n", annotations.Root())
+		// Register before announcing the URL so that anything reacting to the
+		// "Serving" line can already discover this server.
 		if cleanup, err := discovery.Register(root.Path(), viewerURL); err != nil {
 			fmt.Fprintf(stderr, "Could not register server for agent discovery: %v\n", err)
 		} else {
 			defer cleanup()
 		}
+	}
+	fmt.Fprintf(stdout, "Serving %s at %s\n", root.Path(), viewerURL)
+	if annotations != nil {
+		fmt.Fprintf(stdout, "Review mode enabled; annotations: %s\n", annotations.Root())
 	}
 	if comparison != nil {
 		fmt.Fprintf(stdout, "Git comparison: %s (%s)\n", comparison.RequestedBase, comparison.BaseCommit)
